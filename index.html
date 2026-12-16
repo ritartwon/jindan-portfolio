@@ -324,5 +324,89 @@
 
 
 <footer><div class="shell"><div><a href="#contact">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="#selected">全部项目</a><a href="#projects-play">创作实验</a><a href="#life">生活</a><a href="#job-match">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=77"></script>
+<style>
+#top.one-page #selected {padding:0;overflow:visible;display:block;position:relative}
+#selected .shelf {padding:90px 0 52px;width:100%;box-sizing:border-box}
+#selected .shelf :is(.heading,.project-jumps,.rail-controls){width:86%;max-width:1140px;margin:0 auto 18px}
+#top #selected .shelf .project-folder-grid {display:flex;gap:clamp(22px,4vw,60px);max-width:none;width:100%;box-sizing:border-box;padding:60px max(7%,calc((100% - 1140px)/2)) 18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:7%;scroll-behavior:auto}
+#top #selected .shelf .project {flex:0 0 clamp(235px,24vw,325px);scroll-snap-align:start;opacity:1;visibility:visible}
+#selected .rail-controls{display:flex;align-items:center;gap:15px;color:#715883}
+#selected .rail-controls button{font:24px Georgia;color:inherit;background:none;border:0;padding:6px 10px;cursor:pointer}
+#selected .rail-controls button:disabled{opacity:.32;cursor:default}
+#selected .rail-line{height:2px;background:#dfd5e1;flex:1}
+#selected .rail-line i{display:block;height:100%;background:#887197;width:var(--portion);transform:translateX(var(--shift))}
+#top #selected.pinned .shelf {position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center}
+#top #selected.pinned .project-folder-grid{overflow:hidden;scroll-snap-type:none;flex-shrink:0}
+@media(max-width:700px){
+#top #selected .shelf .project{flex-basis:67vw}
+#top #selected .shelf .project__image{max-width:190px}
+#top #selected .shelf .project-jumps{gap:8px}
+#top #selected .shelf .project-jumps a{font-size:13px;padding:5px 9px}
+}
+</style>
+<script>
+(()=>{
+ const section=document.querySelector('#selected');
+ const rail=section.querySelector('.project-folder-grid');
+ const shelf=document.createElement('div');
+ shelf.className='shelf';
+ shelf.append(...section.children);
+ section.append(shelf);
+ shelf.insertAdjacentHTML('beforeend','<div class="rail-controls"><div class="rail-line" aria-hidden="true"><i></i></div><button aria-label="上一个项目">←</button><button aria-label="下一个项目">→</button></div>');
+ const [prev,next]=shelf.querySelectorAll('.rail-controls button');
+ const bar=shelf.querySelector('.rail-line');
+ const cards=Array.from(rail.querySelectorAll('.project'));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let pinned=false, distance=0;
+ function update(){
+  if(pinned)rail.scrollLeft=Math.min(distance,Math.max(0,-section.getBoundingClientRect().top));
+  bar.style.setProperty('--shift',100*rail.scrollLeft/rail.clientWidth+'%');
+  prev.disabled=rail.scrollLeft<2;
+  next.disabled=rail.scrollLeft>=distance-2;
+ }
+ function measure(){
+  section.classList.remove('pinned');
+  section.style.height='';
+  distance=rail.scrollWidth-rail.clientWidth;
+  pinned=distance>0 && !reduced.matches && matchMedia('(min-width: 900px) and (pointer:fine)').matches && innerHeight>=shelf.offsetHeight;
+  if(pinned){
+   section.classList.add('pinned');
+   section.style.height=distance+shelf.offsetHeight+'px';
+  }
+  bar.style.setProperty('--portion',100*rail.clientWidth/rail.scrollWidth+'%');
+  update();
+ }
+ function go(value,instant=false){
+  const behavior=instant||reduced.matches?'instant':'smooth';
+  const x=Math.max(0,Math.min(distance,value));
+  if(pinned)window.scrollTo({top:scrollY+section.getBoundingClientRect().top+x,behavior});
+  else rail.scrollTo({left:x,behavior});
+ }
+ const offset=card=>card.offsetLeft-cards[0].offsetLeft;
+ prev.onclick=()=>go(rail.scrollLeft-offset(cards[1]));
+ next.onclick=()=>go(rail.scrollLeft+offset(cards[1]));
+ function jump(hash){
+  const card=cards.find(c=>hash==='#projects-'+c.dataset.category||hash==='#'+c.id);
+  if(!card)return false;
+  if(!pinned)section.scrollIntoView({block:'start'});
+  go(offset(card));
+  return true;
+ }
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href^="#projects-"]');
+  if(a&&jump(a.hash))event.preventDefault();
+ });
+ rail.addEventListener('focusin',event=>{
+  const card=event.target.closest('.project');
+  if(card&&card.matches(':focus-visible'))go(offset(card),true);
+ });
+ window.addEventListener('scroll',update,{passive:true});
+ rail.addEventListener('scroll',()=>{if(!pinned)update()},{passive:true});
+ window.addEventListener('resize',measure);
+ reduced.addEventListener('change',measure);
+ measure();
+ document.fonts.ready.then(()=>{measure();jump(location.hash)});
+})();
+</script>
 </body>
 </html>
