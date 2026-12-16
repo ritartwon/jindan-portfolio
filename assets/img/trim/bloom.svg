@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 82">
+<path d="M15 78Q52 54 55 23M26 70Q31 56 25 39" fill="none" stroke="#a38a77" stroke-width="1.4"/>
+<path fill="#b4a09c" d="M39 58Q53 43 75 50Q58 60 39 58M35 62Q18 53 17 46Q33 49 35 62"/>
+<defs><g id="flower" fill="#fff2ae" stroke="#dfc696" stroke-width=".55"><ellipse id="p" ry="10" rx="4" cy="-11"/><use href="#p" transform="rotate(36)"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(108)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(252)"/><use href="#p" transform="rotate(288)"/><use href="#p" transform="rotate(324)"/><circle r="6" fill="#c59b64"/></g></defs>
+<use href="#flower" transform="translate(56 24) rotate(16)"/><use href="#flower" transform="translate(24 38) rotate(-15) scale(.57)"/>
+</svg>

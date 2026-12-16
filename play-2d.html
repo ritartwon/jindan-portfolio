@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeapFate · 胡瑾丹</title>
+<meta name="description" content="Unity 2D 小游戏 LeapFate">
+<meta name="theme-color" content="#fdfaf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23F8F3EC'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4'%20fill='%23482D38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/edition.css?v=75"></head>
+<body class="pg-play-2d" id="top">
+
+<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="label"><a href="index.html#project-play-2d">← 创作实验　　 </a>Game</p>
+    <h1>LeapFate</h1>
+    <p>LeapFate 是一款用 Unity 制作的横版解谜游戏。玩家操控一只紫色小兔，沿途收集糖果，越过平台间的空隙，找到关卡出口。</p>
+  </div>
+</section><section class="case-overview site-shell" aria-label="项目概览">
+<dl><div><dt>项目类型</dt><dd>Unity · 横版解谜</dd></div><div><dt>实机演示</dt><dd>约 47 秒 · 第一关与第二关</dd></div></dl>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="stage__poster" id="poster" style="background-image:linear-gradient(rgba(36,31,29,.35),rgba(36,31,29,.55)),url(assets/img/game-poster.jpg);background-size:cover;background-position:center">
+        <p class="stage__kicker">UNITY · 2D · 录屏</p>
+        <button class="stage__play" id="btnPlay" aria-label="播放演示"><span>▶</span></button>
+        <p class="stage__hint" id="hint">播放演示</p>
+      </div>
+    </div>
+    <p class="limits">第一关里，糖果排在起跳点和落脚处之间，顺着它们就能看出大致路线。到了第二关，平台之间出现了高低差。可以留意画面右上角，兔子每吃到一颗糖，计数就跟着变化。</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var VIDEO = "assets/video/leapfate.mp4";
+  var stage = document.getElementById("stage");
+  var btn = document.getElementById("btnPlay");
+  if (!stage || !btn) return;
+  btn.addEventListener("click", function(){
+    stage.innerHTML = "";
+    var v = document.createElement("video");
+    v.src = VIDEO;
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000";
+    stage.appendChild(v);
+  });
+})();
+</script>
+
+<nav class="case-follow shell"><a href="index.html#project-play-2d">← 回到项目列表</a><a href="work-birthday.html"><small>下一个项目　/　01</small>艺人主题活动　→</a></nav></main>
+
+
+
+<footer><div class="shell"><div><a href="contact.html">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="works.html">全部项目</a><a href="extras.html">创作实验</a><a href="life.html">生活</a><a href="matcher.html">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=62"></script>
+</body>
+</html>

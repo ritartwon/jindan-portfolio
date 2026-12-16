@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 视频制作 · 胡瑾丹</title>
+<meta name="description" content="胡瑾丹的作品集">
+<meta name="theme-color" content="#fdfaf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23F8F3EC'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4'%20fill='%23482D38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/edition.css?v=79"></head>
+<body class="pg-small-ai" id="top">
+
+<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main>
+
+<header class="shell page-head film-heading">
+  <p class="label"><a href="index.html#project-small-ai">← 回到项目列表</a>　Film</p>
+  <h1>AI 视频制作</h1>
+  <nav class="project-jumps" aria-label="选择短片">
+    <a href="#perfect-specimen">《完美标本》</a><a href="#science-film">科创宣传片</a>
+  </nav>
+</header>
+<section id="perfect-specimen" class="shell specimen" aria-labelledby="specimen-title">
+  <div class="specimen-intro">
+    <figure class="specimen-poster">
+      <img src="assets/img/perfect-specimen/poster.jpg" alt="《完美标本》海报，黑色泰迪米娅站在舞台中央" width="880" height="1320" loading="lazy">
+    </figure>
+    <div class="specimen-copy">
+      <p class="label">AI 动画短片</p>
+      <h2 id="specimen-title">完美标本</h2>
+      <p class="specimen-english" lang="en">The Perfect Specimen</p>
+      <p>黑色泰迪米娅要参加选美。为了赢，她换上了一条又大又漂亮的仿真尾巴。可当一只小狐狸遇险时，那条尾巴反倒成了累赘。</p>
+      <p>米娅的原型是我家养了十一年的泰迪俏俏。写剧本时，我给米娅设计了两条尾巴。她一心想换上的那条最抢眼，关键时刻派上用场的却是她自己的小尾巴。</p><p>我写了剧本，设计了八个角色，也做了分镜。用 Seedance、即梦和可灵做画面时，我反复调整提示词和镜头运动，尤其留意换了场景之后，米娅看起来还是不是同一只小狗。</p>
+      <a class="under" href="#specimen-film">观看成片 ↓</a>
+      <a class="under" href="#specimen-sketchbook">查看创作手记 ↓</a>
+    </div>
+  </div>
+  <figure class="film" id="specimen-film" aria-label="《完美标本》成片">
+    <video id="miaMovie" poster="assets/img/perfect-specimen/film-still.jpg" controls preload="none" playsinline aria-label="播放《完美标本》成片"></video>
+<p id="movieProgress" role="status">正在载入《完美标本》…</p>
+<script>
+(async function loadMovie(){
+ const player=document.getElementById('miaMovie');
+ const status=document.getElementById('movieProgress');
+ try {
+  const chunks=await Promise.all([0,1,2].map(async i=>{
+   const res=await fetch('assets/video/film-part-0'+i);
+   if(!res.ok) throw Error(res.status);
+   return res.arrayBuffer();
+  }));
+  player.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));
+  status.remove();
+ } catch(error){
+  status.textContent='视频载入失败，请刷新页面重试。';
+ }
+})();
+</script>
+  </figure>
+  <div id="specimen-sketchbook" class="specimen-book">
+    <h3>创作手记 <i lang="en">Sketchbook</i></h3>
+    <div class="specimen-grid">
+      <figure id="specimen-concept">
+          <a href="assets/img/perfect-specimen/concept.jpg?v=81"><img src="assets/img/perfect-specimen/concept.jpg?v=81" alt="项目介绍与初始概念原稿，含选题构想与视觉参考" loading="lazy"></a>
+          <figcaption>项目介绍与初始概念</figcaption>
+        </figure>
+      <figure id="specimen-three-act">
+          <a href="assets/img/perfect-specimen/three-act.jpg"><img src="assets/img/perfect-specimen/three-act.jpg" alt="三幕式叙事结构原稿，含情节曲线与米娅的人物成长" loading="lazy"></a>
+          <figcaption>三幕式叙事结构</figcaption>
+        </figure>
+      <figure><img src="assets/img/perfect-specimen/character.jpg" alt="米娅的造型参考、三视图与动作尝试" loading="lazy"><figcaption>米娅的角色设定</figcaption></figure>
+      <figure><img src="assets/img/perfect-specimen/setting.jpg" alt="动物城市、比赛场馆和舞台的视觉设定" loading="lazy"><figcaption>场景与舞台</figcaption></figure>
+      <figure><img src="assets/img/perfect-specimen/storyboard.jpg" alt="初版分镜、画面生成测试及修改记录" loading="lazy"><figcaption>分镜与画面测试</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="shell science-film" id="science-film" aria-labelledby="science-title">
+  <h2 id="science-title">科创宣传片</h2>
+  <p>这支宣传片长 1 分 54 秒。脚本和台词由我写。我先把内容分成五段，每段写一句旁白，再根据念完这句话需要的时间安排镜头。</p><p>我用小云雀辅助制作这支短片。生成画面时，我会在提示词里写清光线和镜头移动的方向，把相邻的两段连起来看，接不上就重新生成。最后用剪映统一调色，配上音乐，再按旁白的停顿调整剪辑点。</p>
+  <figure class="film">
+    <video src="assets/video/ai-film.mp4" poster="assets/img/ai-film-poster.jpg" controls preload="none" playsinline aria-label="播放科创宣传片"></video>
+  </figure>
+</section>
+<nav class="case-follow shell"><a href="index.html#project-small-ai">← 回到项目列表</a><a href="work-journey.html"><small>下一个项目　/　04</small>宠物殡葬用户体验网站　→</a></nav></main>
+
+
+
+<footer><div class="shell"><div><a href="contact.html">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="works.html">全部项目</a><a href="extras.html">创作实验</a><a href="life.html">生活</a><a href="matcher.html">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=62"></script>
+</body>
+</html>

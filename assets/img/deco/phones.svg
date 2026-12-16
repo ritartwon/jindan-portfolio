@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="218" viewBox="0 0 230 218">
+<defs>
+<linearGradient id="steel" x1="0" x2="1" y1=".4" y2=".55"><stop stop-color="#7b7274"/><stop offset=".09" stop-color="#fffcf6"/><stop offset=".25" stop-color="#bdb6b5"/><stop offset=".47" stop-color="#fdfaf4"/><stop offset=".72" stop-color="#bab6b4"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#867e7c"/></linearGradient>
+<linearGradient id="rim" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".24" stop-color="#d5cac6"/><stop offset=".65" stop-color="#9a898a"/><stop offset=".87" stop-color="#f8eee9"/><stop offset="1" stop-color="#8a7678"/></linearGradient>
+<radialGradient id="soft" cx=".24" cy=".28" r=".86"><stop stop-color="#fffaf8"/><stop offset=".68" stop-color="#e5d1d0"/><stop offset="1" stop-color="#94777c"/></radialGradient>
+<radialGradient id="pad" cx=".25" cy=".24" r=".86"><stop stop-color="#e6b4b9"/><stop offset=".58" stop-color="#ba7e89"/><stop offset="1" stop-color="#723f52"/></radialGradient>
+<g id="cup" transform="rotate(-17 45 159)">
+<rect x="36" y="111" rx="17" width="40" height="91" fill="url(#pad)" stroke="#945f67"/>
+<rect x="38" y="114" rx="16" width="36" height="85" fill="none" stroke="#ffdddb" stroke-opacity=".48" stroke-dasharray="2 2"/>
+<rect x="16" y="112" width="42" height="90" rx="21" fill="url(#steel)" stroke="#a29794"/>
+<rect x="8" y="117" width="40" height="79" rx="19" fill="url(#rim)" stroke="#fffbf9"/>
+<rect x="10" y="118" width="35" height="75" rx="17" fill="url(#soft)"/>
+<path d="M17 176Q6 131 25 123" stroke="white" stroke-width="2" fill="none" opacity=".8"/>
+<circle cx="27" cy="156" r="10" fill="url(#rim)"/><circle cx="27" cy="156" r="8" fill="url(#steel)"/>
+</g></defs>
+<path d="M23 142C-6 -14 236 -14 207 142" stroke="#99878a" stroke-width="12" fill="none"/>
+<path d="M23 142C-6 -14 236 -14 207 142" stroke="url(#steel)" stroke-width="10" fill="none"/>
+<path d="M23 95C42 -10 188 -10 207 95" stroke="#99606a" stroke-width="19" fill="none" stroke-linecap="round"/>
+<path d="M18 92C38 -16 192 -16 212 92" stroke="url(#rim)" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M15 86C36 -16 194 -16 215 86" stroke="white" stroke-width="2" fill="none"/>
+<use href="#cup"/><use href="#cup" transform="translate(230 0) scale(-1 1)"/>
+</svg>
