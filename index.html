@@ -356,6 +356,20 @@
  #top #selected.pinned .shelf .project-folder-grid{padding-block:26px 14px}
  #top #selected.pinned .shelf :is(.heading,.project-jumps,.rail-controls){margin-bottom:6px}
 }
+#top #selected .shelf .project-folder-grid {
+ padding-inline:var(--center-gutter, 7%);
+ scroll-padding-inline:var(--center-gutter, 7%);
+}
+#top #selected .shelf .project {
+ position:relative;
+ transform-origin:center;
+ transition:scale .48s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+}
+#top #selected .shelf .project.is-featured {scale:1.14;z-index:2}
+#top #selected .shelf .project-folder-grid.has-featured .project:not(.is-featured){scale:.91;opacity:.72}
+@media(prefers-reduced-motion:reduce){
+ #top #selected .shelf .project{transition:none}
+}
 </style>
 <script>
 (()=>{
@@ -381,6 +395,7 @@
  function measure(){
   section.classList.remove('pinned');
   section.style.height='';
+  rail.style.setProperty('--center-gutter', Math.max(0,(rail.clientWidth-cards[0].offsetWidth)/2)+'px');
   distance=rail.scrollWidth-rail.clientWidth;
   pinned=distance>0 && !reduced.matches && innerHeight>=420;
   if(pinned){
@@ -397,8 +412,42 @@
   else rail.scrollTo({left:x,behavior});
  }
  const offset=card=>card.offsetLeft-cards[0].offsetLeft;
- prev.onclick=()=>go(rail.scrollLeft-offset(cards[1]));
- next.onclick=()=>go(rail.scrollLeft+offset(cards[1]));
+ let featured=null, pending=null, hoverTimer;
+ let lastX, lastY;
+ function feature(card){
+  if(featured===card)return;
+  featured?.classList.remove('is-featured');
+  featured=card;
+  featured?.classList.add('is-featured');
+  rail.classList.toggle('has-featured',Boolean(card));
+ }
+ // A stationary pointer should not select cards sliding beneath it.
+ rail.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse'||reduced.matches)return;
+  if(event.clientX===lastX&&event.clientY===lastY)return;
+  lastX=event.clientX;
+  lastY=event.clientY;
+  const card=event.target.closest('.project');
+  if(pending===card)return;
+  clearTimeout(hoverTimer);
+  pending=card;
+  if(card)hoverTimer=setTimeout(()=>{
+   feature(card);
+   go(offset(card));
+  },110);
+ });
+ function cancelHover(){
+  clearTimeout(hoverTimer);
+  pending=null;
+  lastX=lastY=undefined;
+ }
+ rail.addEventListener('pointerleave',cancelHover);
+ window.addEventListener('wheel',()=>{
+  cancelHover();
+  feature(null);
+ },{passive:true});
+ prev.onclick=()=>{feature(null);go(rail.scrollLeft-offset(cards[1]))};
+ next.onclick=()=>{feature(null);go(rail.scrollLeft+offset(cards[1]))};
  function jump(hash){
   const card=cards.find(c=>hash==='#projects-'+c.dataset.category||hash==='#'+c.id);
   if(!card)return false;
@@ -412,7 +461,7 @@
  });
  rail.addEventListener('focusin',event=>{
   const card=event.target.closest('.project');
-  if(card&&card.matches(':focus-visible'))go(offset(card),true);
+  if(card&&card.matches(':focus-visible')){feature(card);go(offset(card),true)}
  });
  window.addEventListener('scroll',update,{passive:true});
  rail.addEventListener('scroll',()=>{if(!pinned)update()},{passive:true});
