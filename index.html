@@ -343,6 +343,19 @@
 #top #selected .shelf .project-jumps{gap:8px}
 #top #selected .shelf .project-jumps a{font-size:13px;padding:5px 9px}
 }
+#top #selected.pinned .shelf {padding-block:64px 10px}
+#top #selected.pinned .shelf .project:nth-child(3n+2){translate:0 18px}
+#top #selected.pinned .shelf .project:nth-child(3n){translate:0 -12px}
+#top #selected.pinned .project-folder-grid {padding-block:52px 34px}
+@media(max-width:700px){
+ #top #selected.pinned .shelf .project-folder-grid{padding-block:48px 32px}
+ #top #selected.pinned .shelf .project{flex-basis:76vw}
+}
+@media(max-height:590px){
+ #top #selected.pinned .shelf .project__image{max-width:145px}
+ #top #selected.pinned .shelf .project-folder-grid{padding-block:26px 14px}
+ #top #selected.pinned .shelf :is(.heading,.project-jumps,.rail-controls){margin-bottom:6px}
+}
 </style>
 <script>
 (()=>{
@@ -358,8 +371,9 @@
  const cards=Array.from(rail.querySelectorAll('.project'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let pinned=false, distance=0;
+ const rate=1.24;
  function update(){
-  if(pinned)rail.scrollLeft=Math.min(distance,Math.max(0,-section.getBoundingClientRect().top));
+  if(pinned)rail.scrollLeft=Math.min(distance,Math.max(0,-section.getBoundingClientRect().top*rate));
   bar.style.setProperty('--shift',100*rail.scrollLeft/rail.clientWidth+'%');
   prev.disabled=rail.scrollLeft<2;
   next.disabled=rail.scrollLeft>=distance-2;
@@ -368,10 +382,10 @@
   section.classList.remove('pinned');
   section.style.height='';
   distance=rail.scrollWidth-rail.clientWidth;
-  pinned=distance>0 && !reduced.matches && matchMedia('(min-width: 900px) and (pointer:fine)').matches && innerHeight>=shelf.offsetHeight;
+  pinned=distance>0 && !reduced.matches && innerHeight>=420;
   if(pinned){
    section.classList.add('pinned');
-   section.style.height=distance+shelf.offsetHeight+'px';
+   section.style.height=distance/rate+shelf.offsetHeight+'px';
   }
   bar.style.setProperty('--portion',100*rail.clientWidth/rail.scrollWidth+'%');
   update();
@@ -379,7 +393,7 @@
  function go(value,instant=false){
   const behavior=instant||reduced.matches?'instant':'smooth';
   const x=Math.max(0,Math.min(distance,value));
-  if(pinned)window.scrollTo({top:scrollY+section.getBoundingClientRect().top+x,behavior});
+  if(pinned)window.scrollTo({top:scrollY+section.getBoundingClientRect().top+x/rate,behavior});
   else rail.scrollTo({left:x,behavior});
  }
  const offset=card=>card.offsetLeft-cards[0].offsetLeft;
