@@ -25,7 +25,7 @@
   /* ---------------------------------------------------------------- 灯箱 */
   var lb = null, lbImgs = [], lbIndex = 0;
   function canZoom(img) {
-    if (!img || img.closest("button") || img.closest("a") || img.classList.contains("stk") || img.classList.contains("pcard__chip")) return false;
+    if (!img || img.closest(".folio-ui, .specimen-grid, [data-archive]") || img.closest("button") || img.closest("a") || img.classList.contains("stk") || img.classList.contains("pcard__chip")) return false;
     if (img.classList.contains("pcard__media-img")) return false;
     var fig = img.closest("figure, .ph, .pcard__media");
     return !!fig;
@@ -277,7 +277,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
   buttons.forEach(btn=>btn.onclick=()=>{if(song.paused)song.play().catch(()=>{sync();label.textContent='重试播放'});else song.pause()});
   window.addEventListener('pagehide',()=>song.pause());
  }
- const list=document.querySelector('.life-list');if(!list)return;
+ const list=document.querySelector('.life-list:not([data-archive])');if(!list)return;
  const posts=Array.from(list.querySelectorAll('.life-item'));
  const album=document.createElement('div');
  album.className='album';
@@ -326,7 +326,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
  const links = [...page.querySelectorAll('#links a')];
  const scenes = links.slice(1).map(link => document.querySelector(link.hash));
  const progress = page.querySelector('.page-progress');
- const opening = page.querySelector('.opening');
+ const opening = page.querySelector('.letter');
  const nav = page.querySelector('#nav');
  const home = page.querySelector('#home');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -344,7 +344,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
   const unfold = ease(t / .55);
   const reveal = ease((t-.15)/.58);
   const title = ease((t-.08)/.52);
-  opening.style.setProperty('--spread',1+.16*unfold);
+  opening.style.setProperty('--rise', (-unfold*3.5)+'svh');
+  opening.style.setProperty('--veil',motion.matches?1:1-.65*title);
   opening.style.setProperty('--lift', (title*6)+'svh');
   opening.style.setProperty('--ink-alpha',1-title);
   opening.style.setProperty('--hint-alpha',1-ease(t/.19));

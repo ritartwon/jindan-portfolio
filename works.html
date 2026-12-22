@@ -11,10 +11,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" onload="this.rel='stylesheet';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/edition.css?v=75"></head>
+<link rel="stylesheet" href="assets/css/edition.css?v=82">
+<link rel="stylesheet" href="assets/css/folio.css?v=1">
+<noscript><style>#folders{display:none!important}</style></noscript>
+</head>
 <body class="pg-works" id="top">
 
-<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main><div class="site-shell catalog"><header class="editor-head"><h1>主要项目</h1><p>Selected / 04　两个活动、两个产品——各自的问题、我的判断，和最后的结果。</p></header><div class="catalog-layout"><nav class="filters" aria-label="筛选项目"><a href="#all">全部项目</a><a href="#events">活动与传播</a><a href="#media">影视与内容</a><a href="#product">产品与研究</a><a href="#play">创作实验</a></nav><div class="catalog-sections"><div class="project-grid project-folder-grid">
+<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main><section id="folders" class="folio-ui" aria-label="文件夹与清单">
+ <div class="folio-title shell"><div><small class="secno"><span class="folio">02</span>Selected works</small><h1>主要项目</h1></div><div class="categories" aria-label="项目筛选">
+ <button data-cat="0" aria-pressed="true">全部</button><button data-cat="1">活动传播</button><button data-cat="2">影视内容</button><button data-cat="3">产品研究</button><button data-cat="4">创作实验</button>
+ <button id="layout" title="切换清单视图" aria-label="切换清单视图"></button></div></div>
+ <div id="shelf">
+  <div id="rack" aria-label="浏览项目文件夹"></div>
+  <div class="rackfoot"><button id="earlier" class="ctrl-circle" aria-label="上一个项目"></button><div class="scrubber"><b id="num">01</b><input type="range" min="1" max="9" value="1" id="scrub" aria-label="拖动选择项目"><small id="count">09</small></div><button id="later" class="ctrl-circle" aria-label="下一个项目"></button></div>
+  <p class="hint"><span class="mouse">左右拖动切换，点开看分工和成果</span><span class="touch">左右滑动，轻点中间的文件夹</span></p>
+ </div>
+ <div id="rows" hidden class="shell"></div>
+</section>
+<noscript><div class="site-shell catalog"><header class="editor-head"><h1>主要项目</h1></header><div class="project-grid project-folder-grid">
 <a class="project" href="work-birthday.html" data-category="events" data-key="work-birthday"><div class="project__image"><img src="assets/img/birthday/record-2.jpg" alt="艺人主题活动" loading="lazy"><span class="pocket" aria-hidden="true"><i>01</i></span></div><h3>艺人主题活动 <span aria-hidden="true">↗</span></h3></a>
 <a class="project" href="work-campus.html" data-category="events" data-key="work-campus"><div class="project__image"><img src="assets/img/campus/class.jpg?v=original5" alt="校园招生宣传" loading="lazy"><span class="pocket" aria-hidden="true"><i>02</i></span></div><h3>校招生活动 <span aria-hidden="true">↗</span></h3></a>
 <a class="project" href="small-ai.html" data-category="media" data-key="small-ai"><div class="project__image"><img src="assets/img/perfect-specimen/poster.jpg" alt="《完美标本》" loading="lazy"><span class="pocket" aria-hidden="true"><i>03</i></span></div><h3>AI 视频制作 <span aria-hidden="true">↗</span></h3></a>
@@ -24,8 +38,11 @@
 <a class="project" href="work-research.html" data-category="product" data-key="work-research"><div class="project__image"><img loading="lazy" src="assets/img/research/field-2.jpg?v=original-research2" alt="外卖员调研的走访现场"><span class="pocket" aria-hidden="true"><i>07</i></span></div><h3>社会调研 <span aria-hidden="true">↗</span></h3></a>
 <a class="project" href="small-board.html" data-category="play" data-key="small-board"><div class="project__image"><img loading="lazy" src="assets/img/board/board-1.jpg" alt="黄清直贡"><span class="pocket" aria-hidden="true"><i>08</i></span></div><h3>黄清直贡 <span aria-hidden="true">↗</span></h3></a>
 <a class="project" href="play-2d.html" data-category="play" data-key="play-2d"><div class="project__image"><img loading="lazy" src="assets/img/game-poster.jpg" alt="LeapFate"><span class="pocket" aria-hidden="true"><i>09</i></span></div><h3>2D 游戏 <span aria-hidden="true">↗</span></h3></a>
-</div></div></div></div></main>
+</div></div></noscript></main>
 
-<footer><div class="shell"><div><a href="contact.html">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="works.html">全部项目</a><a href="extras.html">创作实验</a><a href="life.html">生活</a><a href="matcher.html">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=62"></script>
+<footer><div class="shell"><div><a href="index.html#contact">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="index.html#selected">全部项目</a><a href="index.html#projects-play">创作实验</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="index.html#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=83"></script>
+<dialog id="detail" aria-labelledby="caseName"><button class="ctrl-circle dismiss" aria-label="关闭项目"></button><div class="insetPane peek"></div></dialog>
+<dialog id="viewer" aria-label="查看照片"><button class="ctrl-circle dismiss" aria-label="关闭大图"></button><div class="flex" id="vhead"><span></span><button id="zoom">放大细节</button></div><div id="vpic"><img alt=""></div><div id="vtools"><button class="ctrl-circle" aria-label="上一张图片"></button><small></small><button class="ctrl-circle" aria-label="下一张图片"></button></div></dialog>
+<script src="assets/js/folio.js?v=1"></script>
 </body>
 </html>
