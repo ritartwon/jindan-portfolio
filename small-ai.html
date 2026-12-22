@@ -11,10 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap" onload="this.rel='stylesheet';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=JetBrains+Mono:wght@300;400&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/edition.css?v=79"></head>
+<link rel="stylesheet" href="assets/css/edition.css?v=82">
+<link rel="stylesheet" href="assets/css/folio.css?v=1">
+</head>
 <body class="pg-small-ai" id="top">
 
-<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main>
+<header id="nav"><div class="shell"><a class="logo" href="index.html#top">胡瑾丹</a><button id="navToggle" aria-expanded="false" aria-controls="links">菜单　☰</button><nav class="nav__links" id="links"><a href="index.html#home">首页</a><a href="index.html#profile">关于我</a><a href="index.html#selected" aria-current="location">主要项目</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a><a href="index.html#contact">联系</a></nav></div></header><main>
 
 <header class="shell page-head film-heading">
   <p class="label"><a href="index.html#project-small-ai">← 回到项目列表</a>　Film</p>
@@ -33,18 +35,25 @@
       <h2 id="specimen-title">完美标本</h2>
       <p class="specimen-english" lang="en">The Perfect Specimen</p>
       <p>黑色泰迪米娅要参加选美。为了赢，她换上了一条又大又漂亮的仿真尾巴。可当一只小狐狸遇险时，那条尾巴反倒成了累赘。</p>
-      <p>米娅的原型是我家养了十一年的泰迪俏俏。写剧本时，我给米娅设计了两条尾巴。她一心想换上的那条最抢眼，关键时刻派上用场的却是她自己的小尾巴。</p><p>我写了剧本，设计了八个角色，也做了分镜。用 Seedance、即梦和可灵做画面时，我反复调整提示词和镜头运动，尤其留意换了场景之后，米娅看起来还是不是同一只小狗。</p>
-      <a class="under" href="#specimen-film">观看成片 ↓</a>
+      <p>我写了剧本，设计了八个角色，也做了分镜。用 Seedance、即梦和可灵做画面时，我反复调整提示词和镜头运动，尤其留意换了场景之后，米娅看起来还是不是同一只小狗。</p>
+      <a class="under" href="#film">看角色原型 ↓</a> <a class="under" href="#specimen-film">观看成片 ↓</a>
       <a class="under" href="#specimen-sketchbook">查看创作手记 ↓</a>
     </div>
   </div>
-  <figure class="film" id="specimen-film" aria-label="《完美标本》成片">
+  <div class="folio-ui" id="film"><div class="comparison shell"><div><span class="tagline">THE PERFECT SPECIMEN</span><h3>从俏俏到米娅</h3> <p>米娅的原型是我家养了十一年的泰迪俏俏。写剧本时，我给米娅设计了两条尾巴。她一心想换上的那条最抢眼，关键时刻派上用场的却是她自己的小尾巴。</p>
+<button id="flip" class="under">看米娅</button>　<a href="#specimen-film" class="under">观看成片 ↓</a></div> <div><div id="split"><img data-key="still" alt="短片中的米娅"><img data-key="pet" class="dog" alt="俏俏的生活照"><div><i><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></i></div><input id="cut" aria-label="俏俏和米娅的照片对照" type="range" min="0" max="100" value="50"></div>
+ <div class="splitcap"><span>原型 · 俏俏</span><span>左右拖动对照</span><span>角色 · 米娅</span></div></div>
+ </div>
+</div><figure class="film" id="specimen-film" aria-label="《完美标本》成片">
     <video id="miaMovie" poster="assets/img/perfect-specimen/film-still.jpg" controls preload="none" playsinline aria-label="播放《完美标本》成片"></video>
-<p id="movieProgress" role="status">正在载入《完美标本》…</p>
+<p id="movieProgress" role="status"></p>
 <script>
-(async function loadMovie(){
+async function loadMovie(){
  const player=document.getElementById('miaMovie');
  const status=document.getElementById('movieProgress');
+ if(player.src||player.dataset.pending)return;
+ player.dataset.pending='1';
+ status.textContent='正在载入《完美标本》…';
  try {
   const chunks=await Promise.all([0,1,2].map(async i=>{
    const res=await fetch('assets/video/film-part-0'+i);
@@ -54,12 +63,19 @@
   player.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));
   status.remove();
  } catch(error){
-  status.textContent='视频载入失败，请刷新页面重试。';
+  delete player.dataset.pending;
+  status.innerHTML='<button class="under">成片加载失败，点此重试</button>';
+  status.firstChild.onclick=loadMovie;
  }
-})();
+}
+const movieWatch = new IntersectionObserver(entries=>{
+ if(entries[0].isIntersecting){movieWatch.disconnect();loadMovie()}
+},{rootMargin:'420px 0px'});
+movieWatch.observe(document.getElementById('miaMovie'));
+document.querySelectorAll('a[href="#specimen-film"]').forEach(link=>link.addEventListener('click',loadMovie));
 </script>
   </figure>
-  <div id="specimen-sketchbook" class="specimen-book">
+  </div><div id="specimen-sketchbook" class="specimen-book">
     <h3>创作手记 <i lang="en">Sketchbook</i></h3>
     <div class="specimen-grid">
       <figure id="specimen-concept">
@@ -88,6 +104,8 @@
 
 
 
-<footer><div class="shell"><div><a href="contact.html">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="works.html">全部项目</a><a href="extras.html">创作实验</a><a href="life.html">生活</a><a href="matcher.html">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=62"></script>
+<footer><div class="shell"><div><a href="index.html#contact">联系我 <i>Contact</i> ↗</a><a href="mailto:850515511@qq.com">850515511@qq.com</a></div><nav><a href="index.html#selected">全部项目</a><a href="index.html#projects-play">创作实验</a><a href="index.html#life">生活</a><a href="index.html#job-match">小工具</a></nav><div><span>© 2026　胡瑾丹</span><a href="index.html#top">回到顶部 ↑</a></div></div></footer><script src="assets/js/edition.js?v=83"></script>
+<dialog id="viewer" aria-label="查看照片"><button class="ctrl-circle dismiss" aria-label="关闭大图"></button><div class="flex" id="vhead"><span></span><button id="zoom">放大细节</button></div><div id="vpic"><img alt=""></div><div id="vtools"><button class="ctrl-circle" aria-label="上一张图片"></button><small></small><button class="ctrl-circle" aria-label="下一张图片"></button></div></dialog>
+<script src="assets/js/folio.js?v=1"></script>
 </body>
 </html>
