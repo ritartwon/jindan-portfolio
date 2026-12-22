@@ -352,10 +352,6 @@ function setSong(i,initial=false){
  $$('.song').forEach((b,k)=>{b.classList.toggle('active',k===songNo);b.setAttribute('aria-pressed',String(k===songNo));b.firstElementChild.innerHTML=k===songNo?'<i><u></u><u></u><u></u><u></u></i>':$$n(k+1)});
 
  const area=$('.trackInfo');
- area.querySelector('.excerpt').textContent=desc;
- area.querySelector('.under').textContent=link;
- area.querySelector('.under').onclick=()=>{playing(false);if(to===null)photo();else location.href=to===1?'work-birthday.html#album':'small-ai.html#film'};
- area.querySelector('details').open=false;
  area.querySelector('.original').replaceChildren(...Array.from(entries[songNo].children).filter(el=>el.tagName!=='H2').map(el=>el.cloneNode(true)));
  elapsed=0;when=performance.now();readTime();if(!initial){fade($('.trackInfo'));animate(cover,{opacity:.14,clipPath:'inset(0 0 0 80%)'},{opacity:1,clipPath:'inset(0 0 0 0)'},550)}
 }
@@ -365,8 +361,7 @@ $('#sleeve').onclick=photo;$('#bigphoto').onclick=photo;swipe($('#sleeve'),d=>se
 play.onclick=()=>playing(!running);progress.oninput=()=>{elapsed=8*+progress.value;readTime()};document.addEventListener('visibilitychange',()=>{if(document.hidden)playing(false)});
 
 const archive=$('[data-archive]'), posts=$$('[data-archive] .life-item__text'), entries=[1,4,0,2,3].map(i=>posts[i]);
-$('.trackInfo').innerHTML='<p class="excerpt"></p><button class="under"></button><details><summary>读全文</summary><div class="original"></div></details>';
-$('.trackInfo details').addEventListener('toggle',event=>{if(event.currentTarget.open)playing(false)});
+$('.trackInfo').innerHTML='<div class="original"></div>';
 $('#mixtape').addEventListener('keydown',e=>{
  if(e.target.matches('input')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();setSong(songNo+(e.key==='ArrowRight'?1:-1));
