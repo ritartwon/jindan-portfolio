@@ -101,6 +101,7 @@ viewer.addEventListener('close',()=>{$('#vpic img').removeAttribute('src')});
 
 if($('#folders')){
 const projects=[
+['视觉设计',5,'Studio',['design-toto','design-artist','design-fruit'],'small-design','IP 角色设定、创意海报、系列视觉与 AI 辅助设计','以家里的黑色泰迪俏俏为原型，我设计了 Toto 的形象、三视图和动作，也尝试把同一套视觉概念延展到系列海报。','收录 Toto 的角色设定与 3 张 IP 海报，以及艺人、校园节日和水果系列海报。'],
 ['艺人主题活动',1,'Events',['event','door','entry'],'work-birthday','总主办 · 主题策划、物料统筹、预算与供应商对接','我连续两年在武汉办艺人主题活动。第一年，艺人分享的散步片段给了我灵感，活动就叫「冬日漫步」。第二年把场地换到森林公园旁，重新定了「二十三隅」的主题。','两年建了 3 个活动群，累计 500 人。活动当天咖啡店销售额超过 6,800 元。'],
 ['校园招生宣传',1,'Campus',['booth','campus'],'work-campus','入班宣讲、展位答疑、校园参观接待','我先后做了班级宣讲、全年级展位答疑和校园参观接待。班里用 PPT 讲专业，到了展位，就从同学最想问的问题聊起。','累计覆盖 800 多名学生，现场接待咨询 300 余人次。'],
 ['AI 视频制作',2,'Film',['mia','cast','still'],'small-ai','剧本、角色设计、分镜与 AI 画面制作','我把家里的黑色泰迪俏俏写进了《完美标本》，给主角米娅设计了两条尾巴。另一支科创宣传片由我写脚本和台词，先试读旁白，再安排每个镜头的长度。','《完美标本》设计了 8 个角色。科创宣传片时长 1 分 54 秒。'],
@@ -110,11 +111,11 @@ const projects=[
 ['外卖员调研',3,'Fieldwork',['field','field2'],'work-research','问卷、访谈、资料整理与汇报','我们走访了 3 个外卖站点，记录骑手在哪儿等单，再把访谈里提到的问题和问卷结果放在一起看。我负责整理其中的资料和课堂汇报。','共发出 68 份问卷，有效 49 份，访谈了 5 位一线骑手。'],
 ['黄清直贡',4,'Tabletop',['board','graphic'],'small-board','桌游规则、胜负条件、卡面和说明书','桌游围绕三个阵营护送贡品入京展开。试玩时发现前期等待太久，我把抽牌改成换牌，后来又去掉了一条多余的计分规则。','经过两轮规则调整，单局时长从 40 分钟缩短到 25 分钟。'],
 ['LeapFate',4,'Game',['game'],'play-2d','Unity 横版解谜游戏','玩家操控紫色小兔收集糖果。第一关的糖果标出起跳点和落脚处，第二关就要考虑平台之间的高度差。','约 47 秒的实机录屏展示了前两关。'],
-['视觉设计',5,'Studio',['design-toto','design-artist','design-fruit'],'small-design','IP 角色设定、创意海报、系列视觉与 AI 辅助设计','以家里的黑色泰迪俏俏为原型，我设计了 Toto 的形象、三视图和动作，也尝试把同一套视觉概念延展到系列海报。','收录 Toto 的角色设定与 3 张 IP 海报，以及艺人、校园节日和水果系列海报。']];
+];
 function openCase(id){
  const [name,category,slug,images,path,role,story,end]=projects[id];
  const box=$('#detail .insetPane');
- box.innerHTML='<button class="caseShot" aria-label="放大项目图">'+img(images[0],name)+'</button><div class="casecontent"><div class="tagline">'+$$n(id+1)+'　/　'+slug.toUpperCase()+'</div><h2 id="caseName">'+name+'</h2><div class="hintline">'+role+'</div><p>'+story+'</p><p class="result">'+end+'</p><div class="flex"><a class="action" href="'+path+'.html">完整项目 ↗</a>'+([0,2].includes(id)?'<a href="'+path+'.html#'+(id===0?'album':'film')+'" class="under">'+(id===0?'翻现场相册':'看角色原型')+'</a>':'')+'</div></div>';
+ box.innerHTML='<button class="caseShot" aria-label="放大项目图">'+img(images[0],name)+'</button><div class="casecontent"><div class="tagline">'+$$n(id+1)+'　/　'+slug.toUpperCase()+'</div><h2 id="caseName">'+name+'</h2><div class="hintline">'+role+'</div><p>'+story+'</p><p class="result">'+end+'</p><div class="flex"><a class="action" href="'+path+'.html">完整项目 ↗</a>'+(['work-birthday','small-ai'].includes(path)?'<a href="'+path+'.html#'+(path==='work-birthday'?'album':'film')+'" class="under">'+(path==='work-birthday'?'翻现场相册':'看角色原型')+'</a>':'')+'</div></div>';
  hydrate(box);box.querySelector('.caseShot').onclick=()=>showImages(images,0,name);
  detail.showModal();detail.scrollTop=0;
 }
@@ -145,7 +146,7 @@ function build(){
  rack.innerHTML='';$('#rows').innerHTML='';
  ids.forEach((id,k)=>{
  const [name,group,kind,pics]=projects[id],btn=document.createElement('button');
- btn.className='file '+['','lemon','brown'][id%3];btn.setAttribute('aria-label','查看'+name);
+ btn.className='file '+['','lemon','brown'][(id===0?9:id-1)%3];btn.setAttribute('aria-label','查看'+name);
  const order=pics.length>2?[pics[1],pics[2],pics[0]]:pics.length===2?[pics[1],pics[0]]:pics;
  btn.innerHTML='<span class="tabback"></span>'+order.map((p,j)=>'<span class="snap s'+(j+3-order.length)+'">'+img(p)+'</span>').join('')+'<span class="lip"><b>'+$$n(id+1)+'</b><i>'+kind+'</i><span class="folder-label">'+name+'</span></span>';
  rack.append(btn);
