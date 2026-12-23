@@ -3,6 +3,9 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), $$n=n=>String(n).padStart(2,'0');
 const data = {
+  "design-toto": "assets/img/design/toto-sun.webp",
+  "design-artist": "assets/img/design/jungwon.webp",
+  "design-fruit": "assets/img/design/cherry.webp",
   "photo9": "assets/img/birthday/fan-09.jpg",
   "photo6": "assets/img/birthday/fan-06.jpg",
   "board": "assets/img/board/board-1.jpg",
@@ -106,7 +109,8 @@ const projects=[
 ['粉丝网站',2,'Fan site',['fan','fans'],'small-fan','信息架构与 Figma 界面设计','第一次认识组合的人可以从成员卡片看起。想找歌的人可以按发行年份查专辑，想看舞台则能直接找到个人直拍。','整理出 6 栏导航，完成从低保真线框到高保真页面的设计。'],
 ['外卖员调研',3,'Fieldwork',['field','field2'],'work-research','问卷、访谈、资料整理与汇报','我们走访了 3 个外卖站点，记录骑手在哪儿等单，再把访谈里提到的问题和问卷结果放在一起看。我负责整理其中的资料和课堂汇报。','共发出 68 份问卷，有效 49 份，访谈了 5 位一线骑手。'],
 ['黄清直贡',4,'Tabletop',['board','graphic'],'small-board','桌游规则、胜负条件、卡面和说明书','桌游围绕三个阵营护送贡品入京展开。试玩时发现前期等待太久，我把抽牌改成换牌，后来又去掉了一条多余的计分规则。','经过两轮规则调整，单局时长从 40 分钟缩短到 25 分钟。'],
-['LeapFate',4,'Game',['game'],'play-2d','Unity 横版解谜游戏','玩家操控紫色小兔收集糖果。第一关的糖果标出起跳点和落脚处，第二关就要考虑平台之间的高度差。','约 47 秒的实机录屏展示了前两关。']];
+['LeapFate',4,'Game',['game'],'play-2d','Unity 横版解谜游戏','玩家操控紫色小兔收集糖果。第一关的糖果标出起跳点和落脚处，第二关就要考虑平台之间的高度差。','约 47 秒的实机录屏展示了前两关。'],
+['视觉设计',5,'Studio',['design-toto','design-artist','design-fruit'],'small-design','IP 角色设定、创意海报、系列视觉与 AI 辅助设计','以家里的黑色泰迪俏俏为原型，我设计了 Toto 的形象、三视图和动作，也尝试把同一套视觉概念延展到系列海报。','收录 Toto 的角色设定与 3 张 IP 海报，以及艺人、校园节日和水果系列海报。']];
 function openCase(id){
  const [name,category,slug,images,path,role,story,end]=projects[id];
  const box=$('#detail .insetPane');
@@ -235,7 +239,7 @@ window.addEventListener('scroll',()=>{if(step&&!scrollFrame)scrollFrame=requestA
 window.addEventListener('resize',sizeShelf);
 reduced.addEventListener('change',sizeShelf);
 function goHash(){
- const alias=['all','events','media','product','play'];
+ const alias=['all','events','media','product','play','design'];
  const value=location.hash.slice(1);
  const category=alias.indexOf(value.replace(/^projects-/,''));
  const idx=projects.findIndex(p=>value==='project-'+p[4]);
