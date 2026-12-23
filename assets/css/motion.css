@@ -69,5 +69,5 @@
 @media(prefers-reduced-motion:reduce){.design-grid button{transition:none}}
 
 .design-english{font:italic .65em cg,Georgia,serif;color:var(--accent)}
-.design-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.design-grid.process{max-width:880px;margin-inline:auto}.ascii-panel{margin-top:36px}.ascii-panel pre{white-space:pre;font:clamp(6px,1.12vw,12px)/1.04 monospace;letter-spacing:0;text-align:center;background:#f3ebda;color:#513d47;overflow:auto;padding:25px 10px;margin-top:18px;border:1px solid var(--line)}
+.design-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.design-grid.process{max-width:880px;margin-inline:auto}
 @media(max-width:650px){.design-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}

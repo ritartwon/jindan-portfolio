@@ -64,20 +64,6 @@ if(disc&&deck&&next&&prev&&play){
  });
  disc.addEventListener('pointerenter',()=>deck.classList.add('disc-drawn'));disc.addEventListener('pointerleave',()=>{if(!hold)deck.classList.remove('disc-drawn')});
 }
-const asciiToggle=$('#ascii-toggle'),asciiArt=$('#ascii-art');
-if(asciiToggle&&asciiArt){
- asciiToggle.addEventListener('click',async()=>{
-  if(!asciiArt.hidden){asciiArt.hidden=true;asciiToggle.setAttribute('aria-expanded','false');asciiToggle.textContent='查看 Toto 的字符画';return}
-  try {
-   if(!asciiArt.textContent){const im=new Image();im.src='assets/img/design/toto-sun.webp';await im.decode();
-    const c=document.createElement('canvas');c.width=60;c.height=37;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,60,37);
-    const d=ctx.getImageData(0,0,60,37).data,palette='@%#*+=-:. ';let out='';
-    for(let y=0;y<37;y++){for(let x=0;x<60;x++){const z=4*(y*60+x),lum=.2126*d[z]+.7152*d[z+1]+.0722*d[z+2];out+=palette[Math.min(9,Math.round(lum/255*9))]}out+='\n'}asciiArt.textContent=out;
-   }
-   asciiArt.hidden=false;asciiToggle.setAttribute('aria-expanded','true');asciiToggle.textContent='收起字符画';
-  }catch{asciiToggle.textContent='字符画加载失败，点击重试'}
- });
-}
 const gallery=$('.design-dialog');
 if(gallery){
  $$('.design-grid button').forEach(button=>button.addEventListener('click',()=>{
