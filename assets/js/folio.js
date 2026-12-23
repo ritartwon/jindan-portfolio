@@ -3,6 +3,10 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), $$n=n=>String(n).padStart(2,'0');
 const data = {
+"concert-mobile":"assets/img/games/concert-mobile-home.jpg",
+"concert-wardrobe":"assets/img/games/concert-mobile-wardrobe.jpg",
+"fandna-result":"assets/img/games/fan-mobile-result.jpg",
+"fandna-chart":"assets/img/games/fan-mobile-radar.jpg",
   "design-toto": "assets/img/design/toto-sun.webp",
   "design-artist": "assets/img/design/jungwon.webp",
   "design-fruit": "assets/img/design/cherry.webp",
@@ -102,6 +106,9 @@ viewer.addEventListener('close',()=>{$('#vpic img').removeAttribute('src')});
 if($('#folders')){
 const projects=[
 ['视觉设计',5,'Studio',['design-toto','design-artist','design-fruit'],'small-design','IP 角色设定、创意海报、系列视觉与 AI 辅助设计','以家里的黑色泰迪俏俏为原型，我设计了 Toto 的形象、三视图和动作，也尝试把同一套视觉概念延展到系列海报。','收录 Toto 的角色设定与 3 张 IP 海报，以及艺人、校园节日和水果系列海报。'],
+['演唱会大作战',6,'Pixel game',['concert-mobile','concert-wardrobe'],'game-concert','原创玩法策划、像素视觉与 Vibe Coding','我把演唱会前的抢票、找票务、旅行攻略和换装准备，设计成一个月的随机生活事件。玩家带着自己搭配的像素小人，完成赶路收集与终场节奏挑战。','支持手机触控与电脑键盘，可选择艺人主题、原创或本地 BGM，并保存本机进度。'],
+['FAN DNA · 追星基因研究所',6,'Interactive',['fandna-result','fandna-chart'],'game-fandna','兴趣标签设计、分支叙事、界面策划与 Vibe Coding','我从粉丝的音乐偏好和追星习惯出发，设计了人格测试、精灵角色与全球艺人推荐，并加入可以反复体验的平行追星人生。','20 道情景题、六维分析、8 位原创精灵，以及 8 年 32 个节点的互动故事。'],
+
 ['艺人主题活动',1,'Events',['event','door','entry'],'work-birthday','总主办 · 主题策划、物料统筹、预算与供应商对接','我连续两年在武汉办艺人主题活动。第一年，艺人分享的散步片段给了我灵感，活动就叫「冬日漫步」。第二年把场地换到森林公园旁，重新定了「二十三隅」的主题。','两年建了 3 个活动群，累计 500 人。活动当天咖啡店销售额超过 6,800 元。'],
 ['校园招生宣传',1,'Campus',['booth','campus'],'work-campus','入班宣讲、展位答疑、校园参观接待','我先后做了班级宣讲、全年级展位答疑和校园参观接待。班里用 PPT 讲专业，到了展位，就从同学最想问的问题聊起。','累计覆盖 800 多名学生，现场接待咨询 300 余人次。'],
 ['AI 视频制作',2,'Film',['mia','cast','still'],'small-ai','剧本、角色设计、分镜与 AI 画面制作','我把家里的黑色泰迪俏俏写进了《完美标本》，给主角米娅设计了两条尾巴。另一支科创宣传片由我写脚本和台词，先试读旁白，再安排每个镜头的长度。','《完美标本》设计了 8 个角色。科创宣传片时长 1 分 54 秒。'],
@@ -240,7 +247,7 @@ window.addEventListener('scroll',()=>{if(step&&!scrollFrame)scrollFrame=requestA
 window.addEventListener('resize',sizeShelf);
 reduced.addEventListener('change',sizeShelf);
 function goHash(){
- const alias=['all','events','media','product','play','design'];
+ const alias=['all','events','media','product','play','design','games'];
  const value=location.hash.slice(1);
  const category=alias.indexOf(value.replace(/^projects-/,''));
  const idx=projects.findIndex(p=>value==='project-'+p[4]);
