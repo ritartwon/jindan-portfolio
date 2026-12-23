@@ -16,7 +16,7 @@ const data = {
   "fans": "assets/img/fan/fan-p3.jpg",
   "fan": "assets/img/fan/fan-p1.jpg",
   "photo5": "assets/img/birthday/fan-05.jpg",
-  "campus": "assets/img/campus/class.jpg",
+  "campus": "assets/img/campus/class-1200.webp",
   "field2": "assets/img/research/field-4.jpg",
   "med": "assets/img/medicine/box.jpg",
   "live": "assets/img/life/concert.jpg",
@@ -25,7 +25,7 @@ const data = {
   "print2": "assets/img/birthday/record-7.jpg",
   "mia": "assets/img/perfect-specimen/poster.jpg",
   "journey": "assets/img/journey/shop.jpg",
-  "event": "assets/img/birthday/record-2.jpg",
+  "event": "assets/img/birthday/record-2-900.webp",
   "entry": "assets/img/birthday/entrance.jpg",
   "photo1": "assets/img/birthday/fan-01.jpg",
   "food": "assets/img/life/food.jpg",
@@ -54,7 +54,7 @@ const data = {
   "material": "assets/img/birthday/record-3.jpg"
 };
 const uri = key => data[key];
-const img=(key,alt='')=>'<img data-key="'+key+'" alt="'+alt+'" draggable="false">';
+  const img=(key,alt='')=>'<img data-key="'+key+'" alt="'+alt+'" draggable="false" loading="lazy" decoding="async">';
 function hydrate(root){root.querySelectorAll('img[data-key]').forEach(el=>el.src=uri(el.dataset.key))}
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function animate(el,from,to,ms=450){if(!reduced.matches)el.animate([from,to],{duration:ms,easing:'cubic-bezier(.22,.72,.24,1)'})}
